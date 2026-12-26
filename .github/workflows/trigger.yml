@@ -1,0 +1,27 @@
+name: Trigger FlightWatch2027
+
+on:
+  schedule:
+    # 每小时第 25 分钟（UTC）：给私有仓库 FlightWatch2027 的主工作流发一次 workflow_dispatch
+    - cron: "25 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch FlightWatch2027
+        env:
+          TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+        run: |
+          code=$(curl -sS -o /tmp/resp.txt -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/code-player-x/FlightWatch2027/actions/workflows/flightwatch.yml/dispatches \
+            -d '{"ref":"main"}')
+          echo "dispatch HTTP $code"
+          cat /tmp/resp.txt || true
+          test "$code" = "204"
