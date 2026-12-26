@@ -1,4 +1,4 @@
-name: Trigger FlightWatch2027
+﻿name: Trigger FlightWatch2027
 
 on:
   schedule:
@@ -20,7 +20,7 @@ jobs:
           code=$(curl -sS -o /tmp/resp.txt -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/code-player-x/FlightWatch2027/actions/workflows/flightwatch.yml/dispatches \
+            https://api.github.com/repos/code-player-x/FlightWatch2027/actions/workflows/fare-watch.yml/dispatches \
             -d '{"ref":"main"}')
           echo "dispatch HTTP $code"
           cat /tmp/resp.txt || true
